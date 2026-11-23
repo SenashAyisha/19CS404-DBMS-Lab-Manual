@@ -23,7 +23,8 @@ FlexiFit Gym wants a database to manage its members, trainers, and fitness progr
 
 ### ER Diagram:
 *Paste or attach your diagram here*  
-![ER Diagram](er_diagram_fitness.png)
+<img width="1600" height="966" alt="b27e1561-e139-4a16-b168-af8a9c823930" src="https://github.com/user-attachments/assets/e8607157-4933-4c7d-8e8d-4cc5e8e20075" />
+
 
 ### Entities and Attributes
 
@@ -65,7 +66,8 @@ The Central Library wants to manage book lending and cultural events.
 
 ### ER Diagram:
 *Paste or attach your diagram here*  
-![ER Diagram](er_diagram_library.png)
+<img width="1332" height="788" alt="783d185d-19a0-4cdf-91d6-46e5de94640b" src="https://github.com/user-attachments/assets/b7cd98de-687a-4b98-b2fd-f45da563d43f" />
+
 
 ### Entities and Attributes
 
@@ -107,7 +109,8 @@ A popular restaurant wants to manage reservations, orders, and billing.
 
 ### ER Diagram:
 *Paste or attach your diagram here*  
-![ER Diagram](er_diagram_restaurant.png)
+<img width="1536" height="1024" alt="0cbbde90-c00d-4338-a45f-54f8e76db838" src="https://github.com/user-attachments/assets/61d5de37-ec3c-45c3-8575-239b8824ca4e" />
+
 
 ### Entities and Attributes
 
