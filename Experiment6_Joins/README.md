@@ -54,27 +54,39 @@ ON table1.column = table2.column;
 
 **Question 1**
 --
--- Paste Question 1 here
+Write the SQL query that achieves the selection of the first name from the "patients" table (aliased as "patient_name") and the first name from the "doctors" table (aliased as "doctor_name"), with an inner join on the "doctor_id" column and a condition filtering for patients with a date of birth after '1990-01-01'.
+-- 
 
-```sql
--- Paste your SQL code below for Question 1
+```
+SELECT p.first_name AS patient_name, d.first_name AS doctor_name 
+FROM PATIENTS p 
+INNER JOIN DOCTORS d
+ON p.doctor_id = d.doctor_id 
+WHERE p.discharge_date > '1990-01-01';
 ```
 
 **Output:**
 
-![Output1](output.png)
+<img width="745" height="347" alt="643972919-aee31691-ee6a-4966-ad28-e28d28ece097" src="https://github.com/user-attachments/assets/4aeeb911-51a9-4d43-98b3-4cd65341f945" />
+
 
 **Question 2**
 ---
--- Paste Question 2 here
+-- Write the SQL query that achieves the selection of the first name from the "patients" table and all columns from the "surgeries" table, with an inner join on the "patient_id" column. Include conditions to filter for patients discharged between '2024-03-01' and '2024-03-31' but not admitted during the same period.
+-- 
 
-```sql
--- Paste your SQL code below for Question 2
+```
+select p.first_name, s.surgery_id, p.patient_id, s.surgeon_id, s.surgery_date 
+FROM PATIENTS p
+INNER JOIN SURGERIES s 
+ON p.patient_id = s.patient_id 
+WHERE p.discharge_date BETWEEN '2024-03-01' AND '2024-03-31';
 ```
 
 **Output:**
 
-![Output2](output.png)
+<img width="1254" height="433" alt="643973095-edeb9409-107e-4e07-944b-dbd3c78ed0b1" src="https://github.com/user-attachments/assets/45410fe7-8cb6-48e4-a7cf-b5e572caf312" />
+
 
 **Question 3**
 ---
