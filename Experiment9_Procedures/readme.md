@@ -60,8 +60,30 @@ Key Differences:
 - Use `DBMS_OUTPUT.PUT_LINE` to display the result.
 - Call the procedure with a number as input.
 
+  **programme**
+
+```
+CREATE OR REPLACE PROCEDURE find_square(p_number IN NUMBER) IS
+    v_square NUMBER;
+BEGIN
+    v_square := p_number * p_number;
+    DBMS_OUTPUT.PUT_LINE('Square of ' || p_number || ' is ' || v_square);
+END;
+/
+SET SERVEROUTPUT ON;
+
+BEGIN
+    find_square(6);
+END;
+/
+
+```
+
 **Expected Output:**  
 Square of 6 is 36
+<img width="351" height="138" alt="444666445-968c2857-4aca-403c-b96e-000da14b79ec" src="https://github.com/user-attachments/assets/251654df-e8d8-472d-b540-fa8b42281e99" />
+
+
 
 ---
 
@@ -73,9 +95,42 @@ Square of 6 is 36
 - Use a loop to calculate the factorial.
 - Return the result using the `RETURN` statement.
 - Call the function using a `SELECT` statement or in an anonymous block.
+  
+  **programme**
+ ```
+SET SERVEROUTPUT ON;
 
+
+CREATE OR REPLACE FUNCTION get_factorial(p_number IN NUMBER)
+RETURN NUMBER
+IS
+   v_result NUMBER := 1;
+BEGIN
+   IF p_number < 0 THEN
+      RETURN NULL;  
+   END IF;
+
+   FOR i IN 1..p_number LOOP
+      v_result := v_result * i;
+   END LOOP;
+
+   RETURN v_result;
+END;
+/
+
+DECLARE
+   v_input NUMBER := 5;
+   v_output NUMBER;
+BEGIN
+   v_output := get_factorial(v_input);
+   DBMS_OUTPUT.PUT_LINE('Factorial of ' || v_input || ' is ' || v_output);
+END;
+/
+
+ ```
 **Expected Output:**  
 Factorial of 5 is 120
+<img width="357" height="150" alt="444667065-109f79e4-11b2-4b91-b9ab-aad84ea4c8fc" src="https://github.com/user-attachments/assets/7e3f43f6-1af4-48a4-bc1b-50408d22250e" />
 
 ---
 
@@ -86,9 +141,32 @@ Factorial of 5 is 120
 - Accept an input parameter.
 - Use the `MOD` function to check if the number is divisible by 2.
 - Display whether it is Even or Odd using `DBMS_OUTPUT.PUT_LINE`.
+  **programme**
 
+  ```
+  SET SERVEROUTPUT ON;
+
+
+  CREATE OR REPLACE PROCEDURE check_even_odd(p_number IN NUMBER) IS
+  BEGIN
+  
+   IF MOD(p_number, 2) = 0 THEN
+      DBMS_OUTPUT.PUT_LINE(p_number || ' is Even');
+   ELSE
+      DBMS_OUTPUT.PUT_LINE(p_number || ' is Odd');
+   END IF;
+  END;
+  /
+
+  BEGIN
+   check_even_odd(12);  
+   END;
+   /
+
+  ```
 **Expected Output:**  
 12 is Even
+<img width="365" height="149" alt="444667525-0ee8822b-eb8e-434d-992e-f37842e108fa" src="https://github.com/user-attachments/assets/3087f070-8949-448f-8b3d-ac82c1366ca9" />
 
 ---
 
@@ -100,9 +178,39 @@ Factorial of 5 is 120
 - Use a loop to reverse the digits of the number.
 - Return the reversed number.
 - Call the function and display the output.
+  **programme**
 
+  ```
+  CREATE OR REPLACE FUNCTION reverse_number(p_number IN NUMBER)
+   RETURN NUMBER IS
+    v_number     NUMBER := p_number;
+    v_reversed   NUMBER := 0;
+      v_digit      NUMBER;
+   BEGIN
+    WHILE v_number > 0 LOOP
+        v_digit := MOD(v_number, 10);
+        v_reversed := (v_reversed * 10) + v_digit;
+        v_number := TRUNC(v_number / 10);
+    END LOOP;
+    RETURN v_reversed;
+  END;
+  /
+  SET SERVEROUTPUT ON;
+
+  DECLARE
+    v_input    NUMBER := 1234;
+    v_result   NUMBER;
+  BEGIN
+    v_result := reverse_number(v_input);
+     DBMS_OUTPUT.PUT_LINE('Reversed number of ' || v_input || ' is ' || v_result);
+  END;
+  /
+
+  ```
 **Expected Output:**  
 Reversed number of 1234 is 4321
+<img width="374" height="158" alt="444668019-6e93d4ee-762b-43ea-bd5d-c93e8458e5a0" src="https://github.com/user-attachments/assets/4ab6fe08-811d-4a3e-978b-a42326ed2d44" />
+
 
 ---
 
@@ -113,6 +221,26 @@ Reversed number of 1234 is 4321
 - Accept an input number.
 - Use a loop from 1 to 10 to multiply the input number.
 - Display the multiplication results using `DBMS_OUTPUT.PUT_LINE`.
+  **programme**
+
+  ```
+  CREATE OR REPLACE PROCEDURE print_table(p_number IN NUMBER) IS
+  BEGIN
+    DBMS_OUTPUT.PUT_LINE('Multiplication table of ' || p_number || ':');
+    FOR i IN 1..10 LOOP
+        DBMS_OUTPUT.PUT_LINE(p_number || ' x ' || i || ' = ' || (p_number * i));
+    END LOOP;
+  END;
+  /
+    SET SERVEROUTPUT ON;
+
+  BEGIN
+    print_table(5);
+   END;
+   /
+  ```
+
+
 
 **Expected Output:**  
 Multiplication table of 5:  
@@ -121,6 +249,8 @@ Multiplication table of 5:
 5 x 3 = 15  
 ...  
 5 x 10 = 50
+<img width="374" height="351" alt="444668262-b6279b7d-5144-420e-a774-3fb17fb5bf3d" src="https://github.com/user-attachments/assets/e679a1a0-46df-4d6e-90f3-2a884ab6fcdd" />
+
 
 ## RESULT
 Thus, the PL/SQL programs using procedures and functions were written, compiled, and executed successfully.
