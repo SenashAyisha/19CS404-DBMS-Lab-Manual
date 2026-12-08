@@ -109,8 +109,7 @@ A popular restaurant wants to manage reservations, orders, and billing.
 
 ### ER Diagram:
 *Paste or attach your diagram here*  
-<img width="1536" height="1024" alt="0cbbde90-c00d-4338-a45f-54f8e76db838" src="https://github.com/user-attachments/assets/61d5de37-ec3c-45c3-8575-239b8824ca4e" />
-
+<img width="1536" height="1024" alt="edcbe2c0-7d3d-45a7-98ef-50a5b5241e89" src="https://github.com/user-attachments/assets/bf805a8b-0427-49b1-b7a5-f8494e46886b" />
 
 ### Entities and Attributes
 
